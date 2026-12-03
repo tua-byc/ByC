@@ -1,8 +1,9 @@
 /* ===== B&C — página de inicio: intro, mar y submarino ===== */
 
-/* ===== INTRO (solo la primera vez por visita) ===== */
+/* ===== INTRO (solo la primera vez por sesión, 1,2 s en total) =====
+   El logo aparece sobre el mar y se desvanece; no bloquea el scroll en ningún momento.
+   Se salta con un clic o cualquier tecla (inicio.js) y no se muestra con "reducir movimiento". */
 .intro { display: none; }
-.intro-activa body { overflow: hidden; }
 .con-intro .intro {
     position: fixed;
     inset: 0;
@@ -11,17 +12,17 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: var(--navy);
+    background: rgba(10, 22, 40, 0.9);
     cursor: pointer;
-    animation: introSale 1.2s ease 2.7s forwards;
+    animation: introSale 0.4s ease 0.8s forwards;
 }
 .intro img {
     width: clamp(140px, 16vw, 210px);
     opacity: 0;
-    animation: introLogo 1.4s ease 0.2s forwards;
+    animation: introLogo 0.5s ease 0.05s forwards;
 }
 @keyframes introLogo {
-    from { opacity: 0; transform: scale(0.94); }
+    from { opacity: 0; transform: scale(0.96); }
     to { opacity: 1; transform: scale(1); }
 }
 @keyframes introSale {
@@ -59,7 +60,7 @@
     background:
         linear-gradient(90deg, rgba(6,16,32,0.72) 0%, rgba(6,16,32,0.45) 42%, rgba(6,16,32,0.12) 100%),
         linear-gradient(0deg, rgba(6,16,32,0.7) 0%, rgba(6,16,32,0) 32%),
-        linear-gradient(180deg, rgba(6,16,32,0.55) 0%, rgba(6,16,32,0) 24%);
+        linear-gradient(180deg, rgba(6,16,32,0.7) 0%, rgba(6,16,32,0) 26%);
 }
 
 .hero-contenido {
@@ -80,11 +81,12 @@
     font-weight: 500;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.8);
+    color: rgba(255,255,255,0.85);
     margin-bottom: 28px;
 }
 .hero-antetitulo::before {
     content: '';
+    flex: none;
     width: 40px;
     height: 1px;
     background: var(--gold);
@@ -104,7 +106,7 @@
     font-size: clamp(1.05rem, 1.45vw, 1.3rem);
     font-weight: 300;
     line-height: 1.75;
-    color: rgba(255,255,255,0.86);
+    color: rgba(255,255,255,0.88);
     margin-bottom: 44px;
 }
 .hero-acciones {
@@ -114,22 +116,24 @@
     gap: 34px;
 }
 
-/* Cifras en franja inferior, a todo el ancho */
+/* Cifras en franja inferior, a todo el ancho (dos columnas) */
 .hero > .container { width: 100%; }
 .hero-cifras {
     position: relative;
     z-index: 2;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 1px solid rgba(255,255,255,0.16);
     margin-bottom: 0;
 }
 .hero-cifra {
-    padding: 28px 0 34px;
+    padding: 28px 0 42px;
     display: flex;
     align-items: baseline;
-    gap: 16px;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 6px;
 }
 .hero-cifra + .hero-cifra { padding-left: 40px; border-left: 1px solid rgba(255,255,255,0.16); }
 .hero-cifra-numero {
@@ -138,31 +142,75 @@
     font-size: clamp(1.8rem, 2.6vw, 2.4rem);
     color: var(--white);
     line-height: 1;
+    white-space: nowrap;
 }
 .hero-cifra-texto {
     font-size: 0.72rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.65);
+    color: rgba(255,255,255,0.78);
 }
 
-/* Entrada del texto (espera a la intro si se muestra) */
+/* Botón para pausar el video del mar: discreto, en la esquina inferior derecha.
+   inicio.js le quita "hidden" cuando el video se carga. */
+.hero-pausa {
+    position: absolute;
+    z-index: 3;
+    right: max(40px, calc((100% - var(--ancho)) / 2 + 40px));
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.3s;
+}
+.hero-pausa[hidden] { display: none; }
+.hero-pausa:hover { color: var(--white); }
+/* Ícono: dos barras (pausar) o un triángulo (reproducir) */
+.hero-pausa::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 10px;
+    border-left: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+}
+.hero-pausa.pausado::before {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid currentColor;
+    border-right: 0;
+}
+
+/* Entrada del texto: sin intro parte de inmediato; con intro, mientras el logo se desvanece
+   (todo termina ~0,6 s después de que la intro se va) */
 .hero-contenido > *,
 .hero-cifras {
     opacity: 0;
-    transform: translateY(24px);
-    animation: heroEntra 1s ease forwards;
+    transform: translateY(20px);
+    animation: heroEntra 0.6s ease forwards;
 }
-.hero-contenido > :nth-child(1) { animation-delay: 0.15s; }
-.hero-contenido > :nth-child(2) { animation-delay: 0.3s; }
-.hero-contenido > :nth-child(3) { animation-delay: 0.45s; }
-.hero-contenido > :nth-child(4) { animation-delay: 0.6s; }
-.hero-cifras { animation-delay: 0.8s; }
-.con-intro .hero-contenido > :nth-child(1) { animation-delay: 3.1s; }
-.con-intro .hero-contenido > :nth-child(2) { animation-delay: 3.25s; }
-.con-intro .hero-contenido > :nth-child(3) { animation-delay: 3.4s; }
-.con-intro .hero-contenido > :nth-child(4) { animation-delay: 3.55s; }
-.con-intro .hero-cifras { animation-delay: 3.75s; }
+.hero-contenido > :nth-child(1) { animation-delay: 0.1s; }
+.hero-contenido > :nth-child(2) { animation-delay: 0.2s; }
+.hero-contenido > :nth-child(3) { animation-delay: 0.3s; }
+.hero-contenido > :nth-child(4) { animation-delay: 0.4s; }
+.hero-cifras { animation-delay: 0.5s; }
+.con-intro .hero-contenido > :nth-child(1) { animation-delay: 0.8s; }
+.con-intro .hero-contenido > :nth-child(2) { animation-delay: 0.9s; }
+.con-intro .hero-contenido > :nth-child(3) { animation-delay: 1s; }
+.con-intro .hero-contenido > :nth-child(4) { animation-delay: 1.1s; }
+.con-intro .hero-cifras { animation-delay: 1.2s; }
 @keyframes heroEntra {
     to { opacity: 1; transform: none; }
 }
@@ -177,7 +225,7 @@
 }
 .inicio-intro p {
     font-size: 1.05rem;
-    color: var(--gray-500);
+    color: var(--acero);
     line-height: 1.8;
 }
 
@@ -185,15 +233,48 @@
     .hero-contenido > *, .hero-cifras { opacity: 1; transform: none; animation: none; }
 }
 @media (max-width: 860px) {
-    .hero { min-height: 600px; }
-    .hero-mar { display: none; }
+    /* En celular el hero crece con su contenido: nada queda cortado */
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: visible;
+    }
+    /* Sin video en celular, tampoco su botón (p. ej., al girar una tableta) */
+    .hero-mar, .hero-pausa { display: none; }
     .hero-velo {
         background:
-            linear-gradient(0deg, rgba(6,16,32,0.8) 0%, rgba(6,16,32,0.3) 60%, rgba(6,16,32,0.55) 100%);
+            linear-gradient(0deg, rgba(6,16,32,0.85) 0%, rgba(6,16,32,0.55) 55%, rgba(6,16,32,0.65) 100%);
     }
-    .hero-cifras { grid-template-columns: 1fr; }
-    .hero-cifra { padding: 14px 0; }
-    .hero-cifra + .hero-cifra { padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,0.12); }
-    .hero-acciones { gap: 22px; }
+    .hero-contenido {
+        padding-top: calc(var(--alto-nav) + var(--alto-ticker) + 36px);
+        padding-bottom: 32px;
+    }
+    .hero-antetitulo { gap: 12px; font-size: 0.66rem; letter-spacing: 2px; line-height: 1.6; margin-bottom: 18px; }
+    .hero-antetitulo::before { width: 28px; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); margin-bottom: 18px; }
+    .hero-bajada { font-size: 1rem; line-height: 1.7; margin-bottom: 28px; }
+    .hero-acciones { gap: 18px 22px; }
+    .hero-cifra {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 16px 0 20px;
+    }
+    .hero-cifra + .hero-cifra { padding-left: 16px; }
+    .hero-cifra-numero { font-size: clamp(1.3rem, 6.4vw, 1.8rem); }
+    .hero-cifra-texto { font-size: 0.62rem; letter-spacing: 1px; line-height: 1.5; }
     .inicio-intro { grid-template-columns: 1fr; gap: 24px; margin-bottom: 44px; }
+}
+
+/* ===== IMPRESIÓN ===== */
+@media print {
+    .intro, .hero-mar, .hero-pausa { display: none !important; }
+    .hero {
+        height: auto;
+        min-height: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .hero-contenido > *, .hero-cifras { opacity: 1; transform: none; }
 }

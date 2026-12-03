@@ -35,33 +35,79 @@ const FORMATOS = {
     porcentaje: v => v.toLocaleString('es-CL', { maximumFractionDigits: 2 }) + '%',
     dolarLibra: v => 'US$' + v.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '/lb',
 };
+const DIAS_MAXIMOS = 5; // con datos más antiguos la barra no se muestra
+
+// "2026-10-19" o una fecha ISO completa → fecha local (sin hora)
+function leerFecha(texto) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+const dosDigitos = n => String(n).padStart(2, '0');
+
 if (ticker) {
     fetch('/data/indicadores.json', { cache: 'no-cache' })
         .then(r => (r.ok ? r.json() : Promise.reject()))
-        .then(({ items }) => {
+        .then(({ items, actualizado }) => {
             if (!items || !items.length) return;
+
+            // Fecha de los datos: la más reciente de los indicadores (o la de actualización)
+            const fechas = items.map(i => leerFecha(i.fecha)).filter(Boolean);
+            const fecha = fechas.length
+                ? new Date(Math.max(...fechas.map(f => f.getTime())))
+                : leerFecha(actualizado);
+            if (!fecha) return;
+            const hoy = new Date();
+            hoy.setHours(0, 0, 0, 0);
+            if ((hoy - fecha) / 86400000 > DIAS_MAXIMOS) return;
+            // En pantallas muy angostas "Valores al" queda solo para lectores de pantalla
+            const etiquetaFecha = ticker.querySelector('.ticker-fecha');
+            etiquetaFecha.innerHTML = '<span class="ticker-fecha-pre">Valores al </span><span></span>';
+            etiquetaFecha.lastChild.textContent =
+                `${dosDigitos(fecha.getDate())}-${dosDigitos(fecha.getMonth() + 1)}-${fecha.getFullYear()}`;
+
             const grupo = document.createElement('div');
             grupo.className = 'ticker-grupo';
             items.forEach(i => {
                 const formato = FORMATOS[i.formato] || FORMATOS.pesos;
                 const item = document.createElement('span');
                 item.className = 'ticker-item';
-                item.innerHTML = `<b></b><span></span>`;
+                item.innerHTML = `<b></b> <span></span>`;
                 item.querySelector('b').textContent = i.etiqueta;
                 item.querySelector('span').textContent = formato(i.valor);
                 grupo.appendChild(item);
             });
             const pista = ticker.querySelector('.ticker-pista');
-            // Se repite el grupo hasta llenar el ancho y luego se duplica para el bucle sin salto
             pista.appendChild(grupo);
             ticker.hidden = false; // visible antes de medir
-            const anchoGrupo = grupo.scrollWidth || 1;
-            const repeticiones = Math.min(6, Math.ceil((window.innerWidth * 1.2) / anchoGrupo));
-            for (let i = 1; i < repeticiones; i++) pista.appendChild(grupo.cloneNode(true));
-            [...pista.children].forEach(g => {
+
+            // Con "reducir movimiento" la barra queda estática: un solo grupo, sin copias.
+            // La ventana se recorre con scroll horizontal; con tabindex también con las flechas del teclado.
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const ventana = ticker.querySelector('.ticker-ventana');
+                ventana.tabIndex = 0;
+                ventana.setAttribute('role', 'group');
+                ventana.setAttribute('aria-label', 'Indicadores, desplazable');
+                return;
+            }
+
+            // Se repite el grupo hasta llenar el ancho y luego se duplica para el bucle sin salto.
+            // Los lectores de pantalla leen solo el primer grupo: todas las copias van ocultas.
+            const copiar = g => {
                 const copia = g.cloneNode(true);
                 copia.setAttribute('aria-hidden', 'true');
-                pista.appendChild(copia);
+                return copia;
+            };
+            const anchoGrupo = grupo.scrollWidth || 1;
+            const repeticiones = Math.min(6, Math.ceil((window.innerWidth * 1.2) / anchoGrupo));
+            for (let i = 1; i < repeticiones; i++) pista.appendChild(copiar(grupo));
+            [...pista.children].forEach(g => pista.appendChild(copiar(g)));
+
+            // Botón para pausar o reanudar el movimiento: cambia su texto y el ícono (clase "pausado"
+            // en la barra). No usa aria-pressed: un botón de alternancia debe mantener su nombre fijo.
+            const pausa = ticker.querySelector('.ticker-pausa');
+            pausa.addEventListener('click', () => {
+                const pausado = ticker.classList.toggle('pausado');
+                pausa.firstElementChild.textContent = pausado ? 'Reanudar indicadores' : 'Pausar indicadores';
             });
         })
         .catch(() => {});

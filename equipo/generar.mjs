@@ -125,9 +125,9 @@ ${MARCA}
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-600-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fuentes.css">
   <style>
     :root {
       --navy: #0A1628;
@@ -222,7 +222,7 @@ ${MARCA}
 
     <ul class="lista">${[
       fila({ href: `tel:${tel}`, ico: 'tel', etiqueta: 'Celular', valor: telVisible, copiar: tel }),
-      fila({ href: `mailto:${p.email}`, ico: 'mail', etiqueta: 'Email', valor: p.email, copiar: p.email }),
+      fila({ href: `mailto:${p.email}`, ico: 'mail', etiqueta: 'Correo', valor: p.email, copiar: p.email }),
       fila({ href: `https://wa.me/${tel.replace('+', '')}`, ico: 'wa', etiqueta: 'WhatsApp', accion: 'Abrir chat en WhatsApp', externo: true }),
       fila({ href: oficina.maps, ico: 'pin', etiqueta: 'Oficina', valor: `${oficina.direccion}, ${oficina.comuna}`, accion: 'Ver en Google Maps', externo: true }),
     ].join('')}
@@ -233,49 +233,7 @@ ${MARCA}
 
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-  <script>
-    (function () {
-      var aviso = document.getElementById('aviso');
-      var timer;
-      function mostrar(msg) {
-        aviso.textContent = msg;
-        aviso.classList.add('visible');
-        clearTimeout(timer);
-        timer = setTimeout(function () { aviso.classList.remove('visible'); }, 1800);
-      }
-      function copiarFallback(texto) {
-        var t = document.createElement('textarea');
-        t.value = texto;
-        t.setAttribute('readonly', '');
-        t.style.position = 'fixed';
-        t.style.opacity = '0';
-        document.body.appendChild(t);
-        t.select();
-        t.setSelectionRange(0, texto.length);
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(t);
-        return ok;
-      }
-      document.querySelectorAll('[data-copiar]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var texto = btn.getAttribute('data-copiar');
-          function listo() {
-            btn.classList.add('ok');
-            mostrar('Copiado');
-            setTimeout(function () { btn.classList.remove('ok'); }, 1800);
-          }
-          if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(texto).then(listo, function () {
-              copiarFallback(texto) ? listo() : mostrar('No se pudo copiar');
-            });
-          } else {
-            copiarFallback(texto) ? listo() : mostrar('No se pudo copiar');
-          }
-        });
-      });
-    })();
-  </script>
+  <script src="/js/tarjeta.js"></script>
 </body>
 </html>
 `;

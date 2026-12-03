@@ -16,7 +16,11 @@
                 </button>
             </div>
         </nav>
-        <div class="ticker" id="ticker" aria-label="Indicadores económicos" hidden>
-            <div class="ticker-pista"></div>
+        <div class="ticker" id="ticker" role="region" aria-label="Indicadores económicos" hidden>
+            <p class="ticker-fecha"></p>
+            <div class="ticker-ventana">
+                <div class="ticker-pista"></div>
+            </div>
+            <button class="ticker-pausa" type="button"><span class="visualmente-oculto">Pausar indicadores</span></button>
         </div>
     </header>

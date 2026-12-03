@@ -1,23 +1,38 @@
 <!DOCTYPE html>
 <!-- generado por sitio/generar.mjs a partir de sitio/paginas/ -->
-<html lang="es">
+<html lang="es" data-pagina="servicios">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Servicios | B&amp;C Servicios Financieros</title>
-    <meta name="description" content="Asesoría estratégica, fusiones y adquisiciones y estructuración de capital para compañías, grupos económicos e inversionistas privados.">
+    <meta name="description" content="Fusiones y adquisiciones, asesoría estratégica y estructuración de capital para compañías, grupos económicos e inversionistas privados en Chile.">
+    <link rel="canonical" href="https://byc.cl/servicios">
+    <meta name="theme-color" content="#0a1628">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="B&amp;C Servicios Financieros">
+    <meta property="og:title" content="Servicios | B&amp;C Servicios Financieros">
+    <meta property="og:description" content="Fusiones y adquisiciones, asesoría estratégica y estructuración de capital para compañías, grupos económicos e inversionistas privados en Chile.">
+    <meta property="og:url" content="https://byc.cl/servicios">
+    <meta property="og:image" content="https://byc.cl/img/og-byc-v1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de B&amp;C Servicios Financieros sobre el mar">
+    <meta property="og:locale" content="es_CL">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/fraunces-opsz-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/sitio.css">
+    <script src="/js/temprano.js"></script>
 </head>
 <body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
     <header class="cabecera" id="cabecera">
         <nav class="nav-bar" aria-label="Principal">
@@ -37,16 +52,20 @@
                 </button>
             </div>
         </nav>
-        <div class="ticker" id="ticker" aria-label="Indicadores económicos" hidden>
-            <div class="ticker-pista"></div>
+        <div class="ticker" id="ticker" role="region" aria-label="Indicadores económicos" hidden>
+            <p class="ticker-fecha"></p>
+            <div class="ticker-ventana">
+                <div class="ticker-pista"></div>
+            </div>
+            <button class="ticker-pausa" type="button"><span class="visualmente-oculto">Pausar indicadores</span></button>
         </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
     <section class="portada" data-fondo="servicios">
         <div class="container">
             <div class="section-label">Servicios</div>
-            <h1>M&amp;A y estructuración de negocios</h1>
+            <h1>Fusiones, adquisiciones y estructuración de capital</h1>
             <p class="portada-bajada">Ofrecemos un servicio integral de asesoría financiera, acompañando a nuestros clientes en cada etapa de la transacción.</p>
         </div>
     </section>
@@ -87,9 +106,20 @@
                 <h2 class="section-title">Tres áreas, un mismo estándar de ejecución</h2>
             </div>
             <div class="services-grid">
+                <div class="service-card fade-in" id="fusiones">
+                    <img class="tarjeta-foto" src="/img/servicio-fusiones-v2.webp" alt="Apretón de manos sobre una mesa de reuniones" width="900" height="679" loading="lazy" decoding="async">
+                    <h3 class="service-titulo">Fusiones y adquisiciones</h3>
+                    <p>Gestión completa de procesos de fusión, compra o venta, en Chile y en el exterior.</p>
+                    <ul>
+                        <li>Identificación de potenciales inversionistas</li>
+                        <li>Estrategias de negociación y estructuración</li>
+                        <li>Due diligence, data room y visitas</li>
+                        <li>Negociación final, evaluación y cierre</li>
+                    </ul>
+                </div>
                 <div class="service-card fade-in" id="asesoria">
                     <img class="tarjeta-foto" src="/img/servicio-asesoria-v2.webp" alt="Carpeta de notas y pluma sobre una mesa de directorio" width="900" height="679" loading="lazy" decoding="async">
-                    <h3 class="service-titulo">Asesoría Estratégica</h3>
+                    <h3 class="service-titulo">Asesoría estratégica</h3>
                     <p>Acompañamiento integral en decisiones estratégicas de negocio.</p>
                     <ul>
                         <li>Asociaciones estratégicas</li>
@@ -99,20 +129,9 @@
                         <li>Búsqueda de oportunidades de mercado</li>
                     </ul>
                 </div>
-                <div class="service-card fade-in" id="fusiones">
-                    <img class="tarjeta-foto" src="/img/servicio-fusiones-v2.webp" alt="Apretón de manos sobre una mesa de reuniones" width="900" height="679" loading="lazy" decoding="async">
-                    <h3 class="service-titulo">Fusiones y Adquisiciones</h3>
-                    <p>Gestión completa del proceso de M&amp;A en mercado nacional e internacional.</p>
-                    <ul>
-                        <li>Identificación de potenciales inversionistas</li>
-                        <li>Estrategias de negociación y estructuración</li>
-                        <li>Due diligence, data room y visitas</li>
-                        <li>Negociación final, evaluación y cierre</li>
-                    </ul>
-                </div>
                 <div class="service-card fade-in" id="capital">
                     <img class="tarjeta-foto" src="/img/servicio-capital-v2.webp" alt="Columnas de piedra de un edificio bancario" width="900" height="679" loading="lazy" decoding="async">
-                    <h3 class="service-titulo">Estructuración de Capital</h3>
+                    <h3 class="service-titulo">Estructuración de capital</h3>
                     <p>Soluciones de financiamiento y reestructuración.</p>
                     <ul>
                         <li>Análisis de necesidades de capital</li>
@@ -160,7 +179,7 @@
     
     <section class="llamado">
         <div class="container llamado-inner fade-in">
-            <h2>Cada mandato se trabaja con total confidencialidad.</h2>
+            <h2>Cuéntenos qué operación está evaluando.</h2>
             <a class="boton boton-oscuro" href="/contacto">Conversemos</a>
         </div>
     </section>
@@ -185,8 +204,8 @@
             <div class="footer-col">
                 <h2>Servicios</h2>
                 <ul>
-                    <li><a href="/servicios#asesoria">Asesoría estratégica</a></li>
                     <li><a href="/servicios#fusiones">Fusiones y adquisiciones</a></li>
+                    <li><a href="/servicios#asesoria">Asesoría estratégica</a></li>
                     <li><a href="/servicios#capital">Estructuración de capital</a></li>
                 </ul>
             </div>
@@ -200,11 +219,12 @@
             </div>
         </div>
         <div class="footer-firma" aria-hidden="true">
-            <img src="/img/logo-byc-marca-agua-v1.webp" alt="" width="1024" height="729" loading="lazy">
+            <img src="/img/logo-byc-marca-agua-v1.webp" srcset="/img/logo-byc-marca-agua-v1-480.webp 480w, /img/logo-byc-marca-agua-v1.webp 1024w" sizes="(max-width: 860px) 120px, 150px" alt="" width="1024" height="729" loading="lazy">
             <span>Servicios Financieros</span>
         </div>
         <div class="footer-legal">
             <p>&copy; 2026 B&amp;C Servicios Financieros S.A. Todos los derechos reservados.</p>
+            <p><a href="/privacidad">Aviso legal y privacidad</a></p>
             <p>Indicadores referenciales: mindicador.cl</p>
         </div>
     </footer>

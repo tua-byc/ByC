@@ -1,23 +1,38 @@
 <!DOCTYPE html>
 <!-- generado por sitio/generar.mjs a partir de sitio/paginas/ -->
-<html lang="es">
+<html lang="es" data-pagina="contacto">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto | B&amp;C Servicios Financieros</title>
     <meta name="description" content="Contacte a B&amp;C Servicios Financieros: Magdalena 181, Oficina 1301, Las Condes, Santiago. +56 2 2422 7700, contacto@byc.cl.">
+    <link rel="canonical" href="https://byc.cl/contacto">
+    <meta name="theme-color" content="#0a1628">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="B&amp;C Servicios Financieros">
+    <meta property="og:title" content="Contacto | B&amp;C Servicios Financieros">
+    <meta property="og:description" content="Contacte a B&amp;C Servicios Financieros: Magdalena 181, Oficina 1301, Las Condes, Santiago. +56 2 2422 7700, contacto@byc.cl.">
+    <meta property="og:url" content="https://byc.cl/contacto">
+    <meta property="og:image" content="https://byc.cl/img/og-byc-v1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de B&amp;C Servicios Financieros sobre el mar">
+    <meta property="og:locale" content="es_CL">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/fraunces-opsz-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/sitio.css">
+    <script src="/js/temprano.js"></script>
 </head>
 <body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
     <header class="cabecera" id="cabecera">
         <nav class="nav-bar" aria-label="Principal">
@@ -37,12 +52,16 @@
                 </button>
             </div>
         </nav>
-        <div class="ticker" id="ticker" aria-label="Indicadores económicos" hidden>
-            <div class="ticker-pista"></div>
+        <div class="ticker" id="ticker" role="region" aria-label="Indicadores económicos" hidden>
+            <p class="ticker-fecha"></p>
+            <div class="ticker-ventana">
+                <div class="ticker-pista"></div>
+            </div>
+            <button class="ticker-pausa" type="button"><span class="visualmente-oculto">Pausar indicadores</span></button>
         </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
     <section class="portada" data-fondo="contacto">
         <div class="container">
             <div class="section-label">Contacto</div>
@@ -58,9 +77,9 @@
                 <h2 class="section-title">Cada conversación es confidencial</h2>
                 <div class="gold-line"></div>
                 <p>Escríbanos o llámenos y coordinaremos una reunión en nuestras oficinas de Las Condes.</p>
-                <p>Toda conversación inicial es confidencial y sin compromiso. Cuéntenos brevemente la operación que evalúa y le responderemos a la brevedad.</p>
+                <p>Cuéntenos brevemente la operación que evalúa y le responderemos a la brevedad.</p>
             </div>
-            <div class="contacto-detalles fade-in">
+            <div class="contacto-detalles">
                 <div class="contact-detail">
                     <div class="contact-detail-icon">
                         <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -84,8 +103,8 @@
                         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     </div>
                     <div class="contact-detail-text">
-                        <h2>Email</h2>
-                        <p><a href="mailto:contacto@byc.cl">contacto@byc.cl</a></p>
+                        <h2>Correo</h2>
+                        <p><a href="mailto:contacto@byc.cl?subject=Consulta%20desde%20byc.cl">contacto@byc.cl</a></p>
                     </div>
                 </div>
             </div>
@@ -112,8 +131,8 @@
             <div class="footer-col">
                 <h2>Servicios</h2>
                 <ul>
-                    <li><a href="/servicios#asesoria">Asesoría estratégica</a></li>
                     <li><a href="/servicios#fusiones">Fusiones y adquisiciones</a></li>
+                    <li><a href="/servicios#asesoria">Asesoría estratégica</a></li>
                     <li><a href="/servicios#capital">Estructuración de capital</a></li>
                 </ul>
             </div>
@@ -127,11 +146,12 @@
             </div>
         </div>
         <div class="footer-firma" aria-hidden="true">
-            <img src="/img/logo-byc-marca-agua-v1.webp" alt="" width="1024" height="729" loading="lazy">
+            <img src="/img/logo-byc-marca-agua-v1.webp" srcset="/img/logo-byc-marca-agua-v1-480.webp 480w, /img/logo-byc-marca-agua-v1.webp 1024w" sizes="(max-width: 860px) 120px, 150px" alt="" width="1024" height="729" loading="lazy">
             <span>Servicios Financieros</span>
         </div>
         <div class="footer-legal">
             <p>&copy; 2026 B&amp;C Servicios Financieros S.A. Todos los derechos reservados.</p>
+            <p><a href="/privacidad">Aviso legal y privacidad</a></p>
             <p>Indicadores referenciales: mindicador.cl</p>
         </div>
     </footer>

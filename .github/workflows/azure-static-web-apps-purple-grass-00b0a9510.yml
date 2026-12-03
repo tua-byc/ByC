@@ -10,7 +10,7 @@ on:
       - main
   # Republica una vez al día para refrescar los indicadores económicos de la barra superior
   schedule:
-    - cron: "15 11 * * *" # 08:15 en Chile (horario de verano)
+    - cron: "15 11 * * *" # 11:15 UTC: 08:15 en Chile en horario de verano y 07:15 en horario de invierno
   workflow_dispatch:
 
 jobs:
