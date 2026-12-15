@@ -970,7 +970,8 @@ a { text-decoration: none; color: inherit; }
     padding: 90px 0 0;
 }
 /* Espacio para que se vea el skyline del fondo bajo las columnas */
-.footer-skyline { height: calc(110px + clamp(230px, 24vw, 360px)); }
+/* El dibujo ocupa ~30% del ancho en alto: el espacio crece con el ancho para que quede justo bajo las columnas */
+.footer-skyline { height: max(140px, calc(30vw - 110px)); }
 .footer-grid {
     position: relative;
     display: grid;
@@ -1126,13 +1127,14 @@ a { text-decoration: none; color: inherit; }
     .footer { padding-top: 64px; }
     .footer-grid { grid-template-columns: 1fr; gap: 36px; padding-bottom: 20px; }
     .footer-legal { flex-direction: column; padding: 20px 24px; }
-    /* En celular la imagen ocupa una franja abajo (230% de ancho ≈ 130vw de alto): el degradado cubre solo esa franja */
-    .footer {
+    /* En celular el dibujo va en su propia franja, sobre el texto legal (230% de ancho: el dibujo mide ~70vw de alto) */
+    .footer { background: var(--navy); }
+    .footer-skyline {
+        height: 72vw;
         background:
-            linear-gradient(180deg, var(--navy) 0%, rgba(10,22,40,0.15) 40%, rgba(10,22,40,0.85) 100%) 0 100% / 100% 130vw no-repeat,
-            var(--navy) url('/img/pie-santiago-grabado-v1.webp') 50% 100% / 230% auto no-repeat;
+            linear-gradient(180deg, var(--navy) 0%, rgba(10,22,40,0) 30%, rgba(10,22,40,0.35) 100%),
+            url('/img/pie-santiago-grabado-v1.webp') 50% 100% / 230% auto no-repeat;
     }
-    .footer-skyline { height: 320px; }
 }
 @media (max-width: 480px) {
     .ticker-fecha { padding-right: 12px; }
