@@ -5,7 +5,7 @@
    Los rangos de peso reproducen lo que se pedía a Google Fonts: Fraunces solo en 300
    (con eje óptico opsz 9..144) e Inter de 300 a 600. */
 
-/* Fraunces: ya no se usa en los títulos (reemplazada por Spectral); se deja por si se vuelve atrás */
+/* Títulos: Fraunces variable (ejes opsz y wght) */
 @font-face {
     font-family: 'Fraunces';
     font-style: normal;
@@ -19,22 +19,6 @@
     font-weight: 300;
     font-display: swap;
     src: url('/fonts/fraunces-opsz-italic-latin-v1.woff2') format('woff2');
-}
-
-/* Títulos: Spectral 200 (títulos grandes) y 300 (títulos chicos) */
-@font-face {
-    font-family: 'Spectral';
-    font-style: normal;
-    font-weight: 200;
-    font-display: swap;
-    src: url('/fonts/spectral-200-latin-v1.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Spectral';
-    font-style: normal;
-    font-weight: 300;
-    font-display: swap;
-    src: url('/fonts/spectral-300-latin-v1.woff2') format('woff2');
 }
 
 /* Texto: Inter variable (eje wght) */
