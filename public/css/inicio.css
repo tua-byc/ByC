@@ -93,7 +93,7 @@
 }
 .hero h1 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 200;
     font-size: clamp(3rem, 7.4vw, 6.4rem);
     line-height: 1;
     color: var(--white);
@@ -138,7 +138,7 @@
 .hero-cifra + .hero-cifra { padding-left: 40px; border-left: 1px solid rgba(255,255,255,0.16); }
 .hero-cifra-numero {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: clamp(1.8rem, 2.6vw, 2.4rem);
     color: var(--white);
     line-height: 1;
@@ -256,7 +256,7 @@
 .filosofia-cabeza .section-label { color: rgba(255,255,255,0.55); }
 .filosofia-cabeza h2 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 200;
     font-size: clamp(2rem, 3.4vw, 2.8rem);
     line-height: 1.15;
     color: var(--white);
@@ -295,7 +295,7 @@
 .servicios-lista .pilar-num { margin: 0; }
 .servicios-lista h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.5rem;
     line-height: 1.2;
     color: var(--navy);
@@ -334,7 +334,7 @@
     }
     .hero-antetitulo { gap: 12px; font-size: 0.66rem; letter-spacing: 2px; line-height: 1.6; margin-bottom: 18px; }
     .hero-antetitulo::before { width: 28px; }
-    .hero h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2.2rem, 10.4vw, 3.6rem); margin-bottom: 18px; }
     .hero-bajada { font-size: 1rem; line-height: 1.7; margin-bottom: 28px; }
     .hero-acciones { gap: 18px 22px; }
     .hero-cifra {

@@ -17,8 +17,8 @@
     --gray-100: #e8eaed;
     --gray-300: #b0b5be;
     --gray-700: #374151;
-    /* Títulos: Newsreader (variable, pesos 200 a 800 y eje óptico) */
-    --font-serif: 'Newsreader', Georgia, serif;
+    /* Títulos: Spectral, delgada (200 en títulos grandes, 300 en los chicos) */
+    --font-serif: 'Spectral', Georgia, serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --ancho: 1240px;
     --alto-nav: 86px;
@@ -107,7 +107,7 @@ a { text-decoration: none; color: inherit; }
 .section-title {
     font-family: var(--font-serif);
     font-size: clamp(2rem, 3.6vw, 2.8rem);
-    font-weight: 400;
+    font-weight: 200;
     color: var(--navy);
     line-height: 1.12;
     margin-bottom: 20px;
@@ -387,7 +387,7 @@ a { text-decoration: none; color: inherit; }
 .portada .section-label { color: rgba(255,255,255,0.8); }
 .portada h1 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 200;
     font-size: clamp(2.4rem, 5vw, 4rem);
     line-height: 1.12;
     color: var(--white);
@@ -450,7 +450,7 @@ a { text-decoration: none; color: inherit; }
 .philosophy-text h2 {
     font-family: var(--font-serif);
     color: var(--white);
-    font-weight: 400;
+    font-weight: 200;
     font-size: clamp(2rem, 3.4vw, 2.8rem);
     line-height: 1.15;
     margin-bottom: 24px;
@@ -500,7 +500,7 @@ a { text-decoration: none; color: inherit; }
 .service-card h3 {
     font-family: var(--font-serif);
     font-size: 1.35rem;
-    font-weight: 400;
+    font-weight: 300;
     color: var(--navy);
     margin-bottom: 14px;
 }
@@ -567,7 +567,7 @@ a { text-decoration: none; color: inherit; }
     justify-content: center;
     min-height: 70px;
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.2rem;
     line-height: 1.2;
     text-align: center;
@@ -612,7 +612,7 @@ a { text-decoration: none; color: inherit; }
 .team-name {
     font-family: var(--font-serif);
     font-size: 1.5rem;
-    font-weight: 400;
+    font-weight: 300;
     line-height: 1.25;
     color: var(--navy);
     margin-bottom: 10px;
@@ -716,7 +716,7 @@ a { text-decoration: none; color: inherit; }
 }
 .pilar h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.45rem;
     line-height: 1.2;
     color: var(--navy);
@@ -748,7 +748,7 @@ a { text-decoration: none; color: inherit; }
 }
 .caso h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.45rem;
     line-height: 1.2;
     color: var(--navy);
@@ -772,7 +772,7 @@ a { text-decoration: none; color: inherit; }
 .servicio-resumen + .servicio-resumen { padding-left: 32px; border-left: 1px solid rgba(255,255,255,0.14); }
 .servicio-resumen h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.5rem;
     color: var(--white);
     margin-bottom: 12px;
@@ -810,7 +810,7 @@ a { text-decoration: none; color: inherit; }
 .hito-marca {
     display: block;
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.6rem;
     color: var(--white);
     margin-bottom: 10px;
@@ -826,7 +826,7 @@ a { text-decoration: none; color: inherit; }
 .cliente { padding-top: 24px; border-top: 2px solid var(--navy); }
 .cliente h3 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.35rem;
     color: var(--navy);
     margin-bottom: 10px;
@@ -844,7 +844,7 @@ a { text-decoration: none; color: inherit; }
     content: counter(paso, decimal-leading-zero);
     display: block;
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 2rem;
     color: var(--gold-light);
     margin-bottom: 14px;
@@ -865,7 +865,7 @@ a { text-decoration: none; color: inherit; }
 .cifra-item strong {
     display: block;
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 2.4rem;
     line-height: 1.1;
     color: var(--navy);
@@ -951,7 +951,7 @@ a { text-decoration: none; color: inherit; }
 }
 .llamado h2 {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 200;
     font-size: clamp(1.8rem, 3.2vw, 2.6rem);
     color: var(--navy);
     line-height: 1.15;
@@ -982,7 +982,7 @@ a { text-decoration: none; color: inherit; }
 .footer-logo { height: 58px; width: auto; margin-bottom: 22px; }
 .footer-lema {
     font-family: var(--font-serif);
-    font-weight: 400;
+    font-weight: 300;
     font-size: 1.3rem;
     color: var(--white);
     margin-bottom: 8px;
