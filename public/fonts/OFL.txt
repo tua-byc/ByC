@@ -4,6 +4,7 @@ Todas se distribuyen bajo la SIL Open Font License 1.1, cuyo texto sigue.
 - Fraunces: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
 - Inter: Copyright 2016 The Inter Project Authors (github.com/rsms/inter)
 - Cormorant Garamond: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+- Newsreader: Copyright 2020 The Newsreader Project Authors (github.com/productiontype/Newsreader)
 
 -----------------------------------------------------------
 

@@ -5,7 +5,7 @@
    Los rangos de peso reproducen lo que se pedía a Google Fonts: Fraunces solo en 300
    (con eje óptico opsz 9..144) e Inter de 300 a 600. */
 
-/* Títulos: Fraunces variable (ejes opsz y wght) */
+/* Fraunces: ya no se usa en los títulos (reemplazada por Newsreader); se deja por si se vuelve atrás */
 @font-face {
     font-family: 'Fraunces';
     font-style: normal;
@@ -19,6 +19,15 @@
     font-weight: 300;
     font-display: swap;
     src: url('/fonts/fraunces-opsz-italic-latin-v1.woff2') format('woff2');
+}
+
+/* Títulos: Newsreader variable (ejes opsz y wght) */
+@font-face {
+    font-family: 'Newsreader';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/fonts/newsreader-opsz-latin-v1.woff2') format('woff2');
 }
 
 /* Texto: Inter variable (eje wght) */

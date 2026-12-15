@@ -99,7 +99,7 @@ ${MARCA}
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preload" href="/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/cormorant-garamond-500-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/newsreader-opsz-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/sitio.css">${inicio ? '\n    <link rel="stylesheet" href="/css/inicio.css">' : ''}
     <script src="/js/temprano.js"></script>${organizacion}
