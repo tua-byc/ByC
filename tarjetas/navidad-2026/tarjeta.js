@@ -9,7 +9,7 @@ import * as THREE from 'three';
 
 const W = 6.4, D = 5.2, T = 0.035;           // ancho, fondo y grosor de la tarjeta
 const CLOSED = 87 * Math.PI / 180;            // ángulo de la portada cerrada (casi plana)
-const SHEET_W = 5.8, SHEET_L = 3.7;           // hoja del mensaje
+let SHEET_W = 5.8, SHEET_L = 3.7;             // hoja del mensaje (en pantallas verticales es vertical, ver main)
 const NAVY = '#0A1628', NIGHT = '#070d18', STEEL = '#2C4A6E', MIST = '#C5CEDB', PAPER = '#F4F5F7', GOLD = '#D9B56D';
 const SERIF = '"EB Garamond", Garamond, Georgia, serif', SANS = 'Carlito, Calibri, "Segoe UI", sans-serif';
 
@@ -29,6 +29,9 @@ function sinTresD() {
 async function main() {
   const stage = $('stage'), btn = $('toggle'), zin = $('zin'), zout = $('zout'), loading = $('loading');
   const small = matchMedia('(max-width: 760px)').matches;
+  // en pantallas verticales la hoja es vertical: líneas más cortas y letra más grande en pantalla
+  const tall = stage.clientWidth < stage.clientHeight * 0.85;
+  if (tall) { SHEET_W = 4.3; SHEET_L = 5.0; }
 
   let renderer;
   try {
@@ -181,7 +184,10 @@ async function main() {
   const SHOTS = {
     closed: { t: [0, 0, 2.7], pitch: 58, w: 7.8, h: 6.4 },
     open:   { t: [0, 2.3, 2.4], pitch: 22, w: 7.8, h: 6.9 },
-    sheet:  { t: [0, 1.25, 4.6], pitch: 40, w: 7.6, h: 9.4 },
+    // con la hoja afuera la cámara se acerca a ella para que se pueda leer; arriba se sigue viendo la escena
+    sheet: tall
+      ? { t: [0, 0.35, D + 0.27 + SHEET_L / 2 - 1.15], pitch: 64, w: SHEET_W + 0.5, h: SHEET_L + 2.6 }
+      : { t: [0, 0.7, D + 0.27 + SHEET_L / 2 - 0.95], pitch: 55, w: SHEET_W + 1.0, h: SHEET_L + 2.4 },
   };
   let open = false, t = 0, u = 0, last = 0, yawOff = 0, pitchOff = 0, drag = null;
   let zoom = 1, px = 0, py = 0, pts = {}, pinch = null, g0 = 1, vw = 1, vh = 1, padT = 0, padB = 0;
