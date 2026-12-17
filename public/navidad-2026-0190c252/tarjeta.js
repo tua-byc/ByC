@@ -2,7 +2,7 @@
   var stage=document.getElementById('stage'),cam=document.getElementById('cam'),scene=document.getElementById('scene'),
       snow=document.getElementById('snow'),btn=document.getElementById('toggle');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  var open=false,t=0,last=0,raf=0,yawOff=0,pitchOff=0,drag=null,sway=0;
+  var open=false,t=0,last=0,raf=0,yawOff=0,pitchOff=0,drag=null;
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 
@@ -26,7 +26,8 @@
   function draw(now){
     var e=ease(t),phi=3+87*e;
     var pitch=clamp(54-35*e+pitchOff,12,72);
-    var yaw=-12+5*e+yawOff+sway*4*Math.sin(now/2300);
+    // cerrada se ve en diagonal; al abrirse gira hasta quedar de frente (yaw 0)
+    var yaw=-12*(1-e)+yawOff;
     scene.style.transform='translateZ(-200px) translateY('+(-210+338*e).toFixed(1)+'px) rotateX('+(-pitch).toFixed(2)+'deg) rotateY('+yaw.toFixed(2)+'deg)';
     scene.style.setProperty('--a',(phi-90).toFixed(2)+'deg');
     scene.style.setProperty('--o',e.toFixed(3));
@@ -38,12 +39,10 @@
     if(t!==goal){
       t=reduce.matches?goal:(goal>t?Math.min(1,t+dt/2600):Math.max(0,t-dt/1900));
       if(!drag){yawOff*=.93;pitchOff*=.93}
-      if(t===1)document.body.classList.add('is-open');
+      if(t===1){document.body.classList.add('is-open');if(!drag){yawOff=0;pitchOff=0}}
     }
-    var wantSway=(open&&t===1&&!drag&&!reduce.matches)?1:0;
-    sway+=(wantSway-sway)*Math.min(1,dt/500);
     draw(now);
-    if(t!==goal||drag||(open&&!reduce.matches)||sway>.01)schedule();else last=0;
+    if(t!==goal||drag)schedule();else last=0;
   }
   function schedule(){if(!raf)raf=requestAnimationFrame(frame)}
   function toggle(){

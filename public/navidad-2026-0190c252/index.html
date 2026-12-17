@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <body>
 
 <style>
-.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px) 0}
+.top{-webkit-user-select:none;user-select:none;position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px) 0}
 .brand{width:84px;height:58px;background:var(--logo) center/contain no-repeat}
 .eyebrow{font:700 13px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 @media (min-width:1000px) and (max-height:760px){.top{position:absolute;left:0;right:0;top:0}}
@@ -37,7 +37,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </header>
 
 <style>
-.stage{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;touch-action:none;cursor:grab}
+.stage{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* la escena es un objeto para girar, no texto: sin selección, sin arrastrar imágenes ni menú de "guardar imagen" */
+.stage img,.stage svg{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .stage:active{cursor:grabbing}
 .snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-12px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:var(--op);animation:fall var(--t) linear var(--dl) infinite}
@@ -105,18 +107,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
         <div class="print">B&amp;C Servicios Financieros</div>
       </div>
 
-      <div class="pop" style="--d:56px;--w:624px;--h:147px"><img src="bosque.webp" alt="" width="1610" height="380"></div>
-      <div class="pop" style="--d:118px;--w:267px;--h:236px"><img src="casa.webp" alt="" width="589" height="520"></div>
-      <div class="pop" style="--d:150px;--w:136px;--h:204px;--x:-254px"><img src="arbol.webp" alt="" width="319" height="480"></div>
-      <div class="pop" style="--d:190px;--w:59px;--h:84px;--x:278px"><img src="muneco.webp" alt="" width="184" height="260"></div>
-      <div class="pop" style="--d:206px;--w:87px;--h:56px;--x:-274px"><img src="regalos.webp" alt="" width="312" height="200"></div>
+      <div class="pop" style="--d:56px;--w:624px;--h:147px"><img draggable="false" src="bosque.webp" alt="" width="1610" height="380"></div>
+      <div class="pop" style="--d:118px;--w:267px;--h:236px"><img draggable="false" src="casa.webp" alt="" width="589" height="520"></div>
+      <div class="pop" style="--d:150px;--w:136px;--h:204px;--x:-254px"><img draggable="false" src="arbol.webp" alt="" width="319" height="480"></div>
+      <div class="pop" style="--d:190px;--w:59px;--h:84px;--x:278px"><img draggable="false" src="muneco.webp" alt="" width="184" height="260"></div>
+      <div class="pop" style="--d:206px;--w:87px;--h:56px;--x:-274px"><img draggable="false" src="regalos.webp" alt="" width="312" height="200"></div>
       <div class="pop" style="--d:250px;--w:640px;--h:44px"><svg viewBox="0 0 640 44" preserveAspectRatio="none"><path d="M0,44 V20 C70,5 150,27 240,16 C330,5 410,29 500,13 C560,3 610,11 640,7 V44 Z" fill="#DFE6EE"></path></svg></div>
-      <div class="pop" style="--d:292px;--w:73px;--h:186px;--x:-200px"><img src="enrique.webp" alt="" width="188" height="480"></div>
-      <div class="pop" style="--d:292px;--w:80px;--h:190px;--x:-40px"><img src="carlos.webp" alt="" width="203" height="480"></div>
-      <div class="pop" style="--d:292px;--w:70px;--h:192px;--x:120px"><img src="tomas.webp" alt="" width="175" height="480"></div>
-      <div class="pop" style="--d:328px;--w:56px;--h:168px;--x:-120px"><img src="jacquie.webp" alt="" width="161" height="480"></div>
-      <div class="pop" style="--d:328px;--w:70px;--h:176px;--x:40px"><img src="mariana.webp" alt="" width="191" height="480"></div>
-      <div class="pop" style="--d:328px;--w:65px;--h:190px;--x:200px"><img src="jt.webp" alt="" width="165" height="480"></div>
+      <div class="pop" style="--d:292px;--w:73px;--h:186px;--x:-200px"><img draggable="false" src="enrique.webp" alt="" width="188" height="480"></div>
+      <div class="pop" style="--d:292px;--w:80px;--h:190px;--x:-40px"><img draggable="false" src="carlos.webp" alt="" width="203" height="480"></div>
+      <div class="pop" style="--d:292px;--w:70px;--h:192px;--x:120px"><img draggable="false" src="tomas.webp" alt="" width="175" height="480"></div>
+      <div class="pop" style="--d:328px;--w:56px;--h:168px;--x:-120px"><img draggable="false" src="jacquie.webp" alt="" width="161" height="480"></div>
+      <div class="pop" style="--d:328px;--w:70px;--h:176px;--x:40px"><img draggable="false" src="mariana.webp" alt="" width="191" height="480"></div>
+      <div class="pop" style="--d:328px;--w:65px;--h:190px;--x:200px"><img draggable="false" src="jt.webp" alt="" width="165" height="480"></div>
       <div class="pop" style="--d:372px;--w:640px;--h:22px"><svg viewBox="0 0 640 22" preserveAspectRatio="none"><path d="M0,22 V10 C110,1 210,15 330,8 C450,1 550,13 640,5 V22 Z" fill="#F4F5F7"></path></svg></div>
       <div class="pop banner" style="--d:438px;--w:430px;--h:64px"><span class="b1">Próspero 2027</span><span class="b2">con un abrazo de todo el equipo de <span class="amp">B&amp;C</span></span></div>
 
