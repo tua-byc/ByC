@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 940" width="100%" font-family="Calibri, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="oc" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#08121F"/><stop offset="1" stop-color="#17324F"/></linearGradient><linearGradient id="cord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9E4DA"/><stop offset="1" stop-color="#D2C8B6"/></linearGradient></defs>
+<rect width="760" height="940" fill="url(#oc)"/>
+<path d="M 450.6,0.0 C 443.3,11.2 425.2,44.8 407.1,67.1 C 389.0,89.5 360.1,113.4 342.0,134.3 C 323.9,155.2 307.6,172.3 298.6,192.5 C 289.5,212.6 293.1,235.0 287.7,255.1 C 282.3,275.3 273.2,292.4 266.0,313.3 C 258.8,334.2 253.3,358.1 244.3,380.5 C 235.2,402.9 223.5,425.2 211.7,447.6 C 200.0,470.0 183.7,492.4 173.7,514.8 C 163.8,537.1 157.4,558.0 152.0,581.9 C 146.6,605.8 144.8,631.9 141.1,658.0 C 137.5,684.1 137.5,714.0 130.3,738.6 C 123.0,763.2 107.7,781.8 97.7,805.7 C 87.8,829.6 78.7,859.4 70.6,881.8 C 62.4,904.2 52.5,930.3 48.9,940.0 L 760,940 L 760,0 Z" fill="#EDE8DE"/>
+<path d="M 602.5714285714258,0 L 760,0 L 760,940 L 537.4285714285742,940 Z" fill="url(#cord)" opacity=".9"/>
+<path d="M 450.6,0.0 C 443.3,11.2 425.2,44.8 407.1,67.1 C 389.0,89.5 360.1,113.4 342.0,134.3 C 323.9,155.2 307.6,172.3 298.6,192.5 C 289.5,212.6 293.1,235.0 287.7,255.1 C 282.3,275.3 273.2,292.4 266.0,313.3 C 258.8,334.2 253.3,358.1 244.3,380.5 C 235.2,402.9 223.5,425.2 211.7,447.6 C 200.0,470.0 183.7,492.4 173.7,514.8 C 163.8,537.1 157.4,558.0 152.0,581.9 C 146.6,605.8 144.8,631.9 141.1,658.0 C 137.5,684.1 137.5,714.0 130.3,738.6 C 123.0,763.2 107.7,781.8 97.7,805.7 C 87.8,829.6 78.7,859.4 70.6,881.8 C 62.4,904.2 52.5,930.3 48.9,940.0" fill="none" stroke="#0A1628" stroke-width="1.5" opacity=".5"/>
+<path d="M 624.3,0.0 C 626.1,26.1 638.8,110.4 635.1,156.7 C 631.5,202.9 620.7,244.0 602.6,277.5 C 584.5,311.1 546.5,329.7 526.6,358.1 C 506.7,386.4 495.8,420.8 483.1,447.6 C 470.5,474.5 459.6,493.1 450.6,519.2 C 441.5,545.3 436.1,571.5 428.9,604.3 C 421.6,637.1 416.2,681.1 407.1,716.2 C 398.1,751.3 383.6,777.4 374.6,814.7 C 365.5,852.0 356.5,919.1 352.9,940.0" fill="none" stroke="#BCB09B" stroke-width="4"/>
+<path d="M 624.3,0.0 C 626.1,26.1 638.8,110.4 635.1,156.7 C 631.5,202.9 620.7,244.0 602.6,277.5 C 584.5,311.1 546.5,329.7 526.6,358.1 C 506.7,386.4 495.8,420.8 483.1,447.6 C 470.5,474.5 459.6,493.1 450.6,519.2 C 441.5,545.3 436.1,571.5 428.9,604.3 C 421.6,637.1 416.2,681.1 407.1,716.2 C 398.1,751.3 383.6,777.4 374.6,814.7 C 365.5,852.0 356.5,919.1 352.9,940.0" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="8 7"/>
+<line x1="417.3" y1="519.9" x2="606.8" y2="276.0" stroke="#2C4A6E" stroke-width="1.5" stroke-dasharray="6 5" opacity=".8"/>
+<rect x="480" y="386" width="64" height="23" rx="2" fill="#fff" stroke="#2C4A6E" stroke-width=".9"/>
+<text x="512" y="402" font-size="13" font-weight="700" fill="#2C4A6E" text-anchor="middle">82 km</text>
+<circle cx="606.8" cy="276.0" r="5" fill="#0A1628"/>
+<circle cx="606.8" cy="276.0" r="2.2" fill="#EDE8DE"/>
+<text x="619.8" y="281.0" font-size="16" font-weight="600" fill="#0A1628" text-anchor="start">Copiapó</text>
+<circle cx="341.2" cy="142.3" r="5" fill="#0A1628"/>
+<circle cx="341.2" cy="142.3" r="2.2" fill="#EDE8DE"/>
+<text x="354.2" y="147.3" font-size="16" font-weight="600" fill="#0A1628" text-anchor="start">Caldera</text>
+<circle cx="375.6" cy="815.0" r="5" fill="#0A1628"/>
+<circle cx="375.6" cy="815.0" r="2.2" fill="#EDE8DE"/>
+<text x="388.6" y="820.0" font-size="16" font-weight="600" fill="#0A1628" text-anchor="start">Vallenar</text>
+<circle cx="126.6" cy="768.4" r="5" fill="#0A1628"/>
+<circle cx="126.6" cy="768.4" r="2.2" fill="#EDE8DE"/>
+<text x="139.6" y="773.4" font-size="16" font-weight="600" fill="#0A1628" text-anchor="start">Huasco</text>
+<circle cx="417.3" cy="519.9" r="30" fill="#B45309" opacity=".14"/>
+<circle cx="417.3" cy="519.9" r="17" fill="#B45309" opacity=".24"/>
+<circle cx="417.3" cy="519.9" r="8" fill="#B45309" stroke="#fff" stroke-width="2.6"/>
+<rect x="317" y="550" width="200" height="36" rx="2" fill="#B45309"/>
+<text x="417" y="574" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing=".6">OASIS CASTILLA</text>
+<text x="417" y="604" font-size="13.5" fill="#5c534a" text-anchor="middle">140,2 ha · 9 lotes</text>
+<text x="44" y="600" font-size="14.5" fill="#8CA3BC" letter-spacing="3.4" transform="rotate(-90 44 600)">OCÉANO PACÍFICO</text>
+<text x="570" y="649" font-size="12.5" font-weight="700" fill="#8A7F6C" letter-spacing="1">RUTA 5</text>
+<line x1="635" y1="896" x2="716" y2="896" stroke="#0A1628" stroke-width="2.8"/>
+<line x1="635" y1="891" x2="635" y2="901" stroke="#0A1628" stroke-width="2.8"/>
+<line x1="716" y1="891" x2="716" y2="901" stroke="#0A1628" stroke-width="2.8"/>
+<text x="676" y="885" font-size="12.5" font-weight="600" fill="#0A1628" text-anchor="middle">20 km</text>
+<g transform="translate(700,48)"><path d="M0,-20 L7.5,11 L0,4.5 L-7.5,11 Z" fill="#0A1628"/><text x="0" y="28" font-size="12.5" font-weight="700" fill="#0A1628" text-anchor="middle">N</text></g>
+</svg>
