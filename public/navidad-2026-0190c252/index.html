@@ -37,16 +37,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </header>
 
 <style>
-.stage{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage{position:relative;z-index:1;flex:1;min-height:0;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* la escena es un objeto para girar, no texto: sin selección, sin arrastrar imágenes ni menú de "guardar imagen" */
 .stage img,.stage svg{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .stage:active{cursor:grabbing}
 .snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-12px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:var(--op);animation:fall var(--t) linear var(--dl) infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),calc(var(--fh,900px) + 24px),0)}}
-.cam{position:relative;width:0;height:0;perspective:2200px;transform:scale(var(--s,1))}
+.cam{position:relative;width:0;height:0;perspective:2200px;transform:translate(var(--px,0px),var(--py,0px)) scale(calc(var(--s,1)*var(--z,1)))}
+.cam.smooth{transition:transform .25s ease}
+/* zoom: botones + y − (además de pellizcar, rueda del mouse o trackpad) */
+.zoom{position:absolute;right:clamp(12px,3vw,28px);bottom:12px;z-index:3;display:flex;flex-direction:column;gap:8px;cursor:auto}
+.zoom button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(10,22,40,.75);border:1px solid var(--steel);color:var(--paper);font:400 24px/1 var(--ui);touch-action:manipulation}
+.zoom button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.zoom button:disabled{opacity:.35;cursor:default}
 @media (max-width:760px){.cam{--s:.5}}
-.scene{position:absolute;left:0;top:0;transform-style:preserve-3d;--a:-87deg;--o:0;transform:translateZ(-200px) translateY(-210px) rotateX(-54deg) rotateY(-12deg)}
+.scene{position:absolute;left:0;top:0;transform-style:preserve-3d;--a:-87deg;--o:0;transform:translateZ(-200px) translateY(-210px) rotateX(-54deg) rotateY(0deg)}
 .scene>*{position:absolute}
 .table{left:-900px;top:-900px;width:1800px;height:1800px;transform:translate3d(0,3px,220px) rotateX(90deg);background:radial-gradient(closest-side,rgba(72,112,160,.30),rgba(58,95,138,.09) 46%,transparent 72%)}
 /* mitad inferior de la tarjeta, apoyada en la mesa */
@@ -142,6 +148,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       </div>
     </div>
   </div>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button type="button" id="zin" aria-label="Acercar">+</button>
+    <button type="button" id="zout" aria-label="Alejar" disabled>−</button>
+  </div>
 </main>
 
 <style>
@@ -165,7 +175,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </style>
 <footer class="dock">
   <button class="cta" id="toggle" type="button">Abrir la tarjeta</button>
-  <p class="hint">Toca la tarjeta para abrirla. Arrástrala para girarla.</p>
+  <p class="hint">Toca la tarjeta para abrirla y arrástrala para girarla. Para acercarte, pellízcala o usa + y −.</p>
   <div class="msg" id="msg">
     <div class="full">
       <p class="m-hi">¡Feliz Navidad!</p>
