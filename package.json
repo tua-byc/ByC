@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generar": "node equipo/generar.mjs"
+    "generar": "node equipo/generar.mjs",
+    "tarjeta": "esbuild tarjetas/navidad-2026/tarjeta.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=public/navidad-2026-0190c252/tarjeta.js"
   },
   "devDependencies": {
-    "qrcode": "^1.5.4"
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
   }
 }
