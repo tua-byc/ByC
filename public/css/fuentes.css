@@ -1,0 +1,47 @@
+/* ===== Fuentes alojadas en byc.cl =====
+   Se sirven desde /fonts/ (no desde Google Fonts) para no enviar la IP de cada visitante a terceros.
+   Subconjunto latin de Fontsource 5.3.0; licencia SIL OFL 1.1 en /fonts/OFL.txt.
+   /fonts/ se cachea un año como inmutable: si cambia un archivo, usar un nombre nuevo (-v2).
+   Los rangos de peso reproducen lo que se pedía a Google Fonts: Fraunces solo en 300
+   (con eje óptico opsz 9..144) e Inter de 300 a 600. */
+
+/* Títulos: Fraunces variable (ejes opsz y wght) */
+@font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/fraunces-opsz-latin-v1.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+    src: url('/fonts/fraunces-opsz-italic-latin-v1.woff2') format('woff2');
+}
+
+/* Texto: Inter variable (eje wght) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url('/fonts/inter-latin-v1.woff2') format('woff2');
+}
+
+/* Tarjetas personales (byc.cl/nombre-apellido): Cormorant Garamond */
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/cormorant-garamond-500-latin-v1.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/cormorant-garamond-600-latin-v1.woff2') format('woff2');
+}
