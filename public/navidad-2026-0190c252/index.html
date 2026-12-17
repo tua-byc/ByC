@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad · B&amp;C Servicios Financieros</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Una tarjeta de Navidad del equipo de B&amp;C Servicios Financieros.">
+<meta property="og:title" content="Feliz Navidad · B&amp;C Servicios Financieros">
+<meta property="og:description" content="Una tarjeta de Navidad del equipo de B&amp;C. Ábrela con un toque.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Un solo mundo visual: noche azul marino de B&C, papel crema y un acento dorado. Escenario 3D al centro; botón y mensaje debajo. */
+:root{color-scheme:dark;--night:#070d18;--navy:#0A1628;--steel:#2C4A6E;--mist:#C5CEDB;--paper:#F4F5F7;--gold:#D9B56D;
+  --display:"EB Garamond",Garamond,Georgia,serif;--ui:Calibri,Carlito,"Segoe UI",sans-serif;--logo:url(logo.png);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 80% at 50% 32%,#13233f 0%,var(--night) 62%) var(--night);color:var(--paper);font:400 17px/1.5 var(--ui)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px) 0}
+.brand{width:84px;height:58px;background:var(--logo) center/contain no-repeat}
+.eyebrow{font:700 13px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+@media (min-width:1000px) and (max-height:760px){.top{position:absolute;left:0;right:0;top:0}}
+</style>
+<header class="top">
+  <div class="brand" role="img" aria-label="B&amp;C Servicios Financieros"></div>
+  <div class="eyebrow">Navidad 2026</div>
+</header>
+
+<style>
+.stage{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:var(--op);animation:fall var(--t) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),calc(var(--fh,900px) + 24px),0)}}
+.cam{position:relative;width:0;height:0;perspective:2200px;transform:scale(var(--s,1))}
+@media (max-width:760px){.cam{--s:.5}}
+.scene{position:absolute;left:0;top:0;transform-style:preserve-3d;--a:-87deg;--o:0;transform:translateZ(-200px) translateY(-210px) rotateX(-54deg) rotateY(-12deg)}
+.scene>*{position:absolute}
+.table{left:-900px;top:-900px;width:1800px;height:1800px;transform:translate3d(0,3px,220px) rotateX(90deg);background:radial-gradient(closest-side,rgba(72,112,160,.30),rgba(58,95,138,.09) 46%,transparent 72%)}
+/* mitad inferior de la tarjeta, apoyada en la mesa */
+.floor{left:-320px;top:0;width:640px;height:520px;transform-origin:50% 0;transform:rotateX(90deg);background:var(--navy);box-shadow:0 0 70px 26px rgba(0,0,0,.62)}
+.floor::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(1,4,10,.6),transparent 70px),var(--grain)}
+.floor::after,.wall>div::after{content:"";position:absolute;inset:14px;border:1px solid var(--steel);pointer-events:none}
+.snowfloor{position:absolute;left:0;right:0;top:92px;height:280px;background:radial-gradient(ellipse 34% 46% at 50% 22%,rgba(246,207,122,.42),rgba(246,207,122,0)),linear-gradient(rgba(176,193,214,0),#AFC0D5 56px,#C9D5E3)}
+.sh{position:absolute;left:var(--l);width:var(--w);top:var(--d);height:54px;background:linear-gradient(rgba(8,20,44,.5),transparent);opacity:var(--o)}
+.sh.p{height:34px;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(8,20,44,.6),transparent 72%)}
+.print{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:700 16px/1 var(--ui);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);transform:scaleY(1.9)}
+/* mitad superior: por fuera es la portada, por dentro lleva el mensaje */
+.wall{left:-320px;top:-520px;width:640px;height:520px;transform-origin:50% 100%;transform:rotateX(var(--a));transform-style:preserve-3d}
+.wall>div{position:absolute;inset:0;box-sizing:border-box;backface-visibility:hidden;background:var(--grain),var(--navy)}
+.wall-in{padding:28px 40px 0;display:flex;flex-direction:column;gap:10px;filter:brightness(calc(.72 + .28*var(--o)))}
+.wall-in p{margin:0;text-wrap:balance}
+.w-hi{font:500 36px/1.05 var(--display);letter-spacing:-.01em}
+.w-greet{font:400 15.5px/1.45 var(--ui);color:var(--mist)}
+.w-lead{display:flex;align-items:center;gap:12px;padding-top:6px;font:700 12.5px/1.2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.w-lead::before{content:"";width:30px;height:2px;background:var(--gold)}
+.q-es{font:400 23px/1.22 var(--display);color:var(--paper)}
+.q-en{font:italic 400 16px/1.3 var(--display);color:var(--mist)}
+.sky{position:absolute;left:0;bottom:0;width:100%;height:190px}
+.wall-out{transform:rotateX(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;filter:brightness(calc(1 - .4*var(--o)))}
+.cv-logo{width:150px;height:103px;background:var(--logo) center/contain no-repeat}
+.cv-title{font:500 68px/1 var(--display);letter-spacing:-.01em}
+.cv-year{display:flex;align-items:center;gap:14px;font:700 14px/1 var(--ui);letter-spacing:.34em;color:var(--gold)}
+.cv-year::before,.cv-year::after{content:"";width:44px;height:1px;background:var(--gold)}
+/* piezas pop-up: paralelas a la pared, con bisagra en el piso; se levantan con el mismo ángulo */
+.pop{left:calc(var(--w)/-2 + var(--x,0px));top:calc(var(--h)*-1);width:var(--w);height:var(--h);transform-origin:50% 100%;transform:translateZ(var(--d)) rotateX(var(--a));backface-visibility:hidden}
+.pop svg,.pop img{display:block;width:100%;height:100%}
+.pop img{filter:drop-shadow(0 2px 3px rgba(3,9,22,.5))}
+.banner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--paper);color:var(--navy);font-family:var(--display);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%)}
+.b1{font-size:34px;line-height:1;font-weight:500;letter-spacing:-.01em}
+.b2{font-size:15px;line-height:1;font-style:italic;color:var(--steel)}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="stage" id="stage">
+  <div class="cam" id="cam" aria-hidden="true">
+    <div class="scene" id="scene">
+      <div class="table"></div>
+
+      <div class="floor">
+        <div class="snowfloor"></div>
+        <div class="sh" style="--d:56px;--l:8px;--w:624px"></div>
+        <div class="sh" style="--d:118px;--l:187px;--w:267px"></div>
+        <div class="sh" style="--d:150px;--l:-2px;--w:136px"></div>
+        <div class="sh" style="--d:190px;--l:569px;--w:59px"></div>
+        <div class="sh" style="--d:206px;--l:3px;--w:87px"></div>
+        <div class="sh" style="--d:250px;--l:0px;--w:640px"></div>
+        <div class="sh p" style="--d:292px;--l:84px;--w:73px"></div>
+        <div class="sh p" style="--d:292px;--l:240px;--w:80px"></div>
+        <div class="sh p" style="--d:292px;--l:405px;--w:70px"></div>
+        <div class="sh p" style="--d:328px;--l:172px;--w:56px"></div>
+        <div class="sh p" style="--d:328px;--l:325px;--w:70px"></div>
+        <div class="sh p" style="--d:328px;--l:488px;--w:65px"></div>
+        <div class="sh" style="--d:438px;--l:105px;--w:430px"></div>
+        <div class="print">B&amp;C Servicios Financieros</div>
+      </div>
+
+      <div class="pop" style="--d:56px;--w:624px;--h:147px"><img src="bosque.webp" alt="" width="1610" height="380"></div>
+      <div class="pop" style="--d:118px;--w:267px;--h:236px"><img src="casa.webp" alt="" width="589" height="520"></div>
+      <div class="pop" style="--d:150px;--w:136px;--h:204px;--x:-254px"><img src="arbol.webp" alt="" width="319" height="480"></div>
+      <div class="pop" style="--d:190px;--w:59px;--h:84px;--x:278px"><img src="muneco.webp" alt="" width="184" height="260"></div>
+      <div class="pop" style="--d:206px;--w:87px;--h:56px;--x:-274px"><img src="regalos.webp" alt="" width="312" height="200"></div>
+      <div class="pop" style="--d:250px;--w:640px;--h:44px"><svg viewBox="0 0 640 44" preserveAspectRatio="none"><path d="M0,44 V20 C70,5 150,27 240,16 C330,5 410,29 500,13 C560,3 610,11 640,7 V44 Z" fill="#DFE6EE"></path></svg></div>
+      <div class="pop" style="--d:292px;--w:73px;--h:186px;--x:-200px"><img src="enrique.webp" alt="" width="188" height="480"></div>
+      <div class="pop" style="--d:292px;--w:80px;--h:190px;--x:-40px"><img src="carlos.webp" alt="" width="203" height="480"></div>
+      <div class="pop" style="--d:292px;--w:70px;--h:192px;--x:120px"><img src="tomas.webp" alt="" width="175" height="480"></div>
+      <div class="pop" style="--d:328px;--w:56px;--h:168px;--x:-120px"><img src="jacquie.webp" alt="" width="161" height="480"></div>
+      <div class="pop" style="--d:328px;--w:70px;--h:176px;--x:40px"><img src="mariana.webp" alt="" width="191" height="480"></div>
+      <div class="pop" style="--d:328px;--w:65px;--h:190px;--x:200px"><img src="jt.webp" alt="" width="165" height="480"></div>
+      <div class="pop" style="--d:372px;--w:640px;--h:22px"><svg viewBox="0 0 640 22" preserveAspectRatio="none"><path d="M0,22 V10 C110,1 210,15 330,8 C450,1 550,13 640,5 V22 Z" fill="#F4F5F7"></path></svg></div>
+      <div class="pop banner" style="--d:438px;--w:430px;--h:64px"><span class="b1">Próspero 2027</span><span class="b2">con un abrazo de todo el equipo de B&amp;C</span></div>
+
+      <div class="wall">
+        <div class="wall-in">
+          <p class="w-hi">¡Feliz Navidad!</p>
+          <p class="w-greet">Queridos clientes y amigos: gracias por la confianza que depositaron en nosotros durante este 2026. Fue un gusto acompañarlos en cada proyecto.</p>
+          <p class="w-lead">De parte de B&amp;C, les recordamos que</p>
+          <p class="q-es">“El logro más impresionante del socialismo es convencer a la gente de que el tipo que paga su salario los está explotando y el tipo que toma la mitad los está ayudando.”</p>
+          <p class="q-en" lang="en">“The most impressive accomplishment of socialism is convincing people that the guy paying their salary is exploiting them and the guy taking half of it is helping them.”</p>
+          <svg class="sky" viewBox="0 0 640 190">
+            <g fill="#F4F5F7" opacity=".5"><circle cx="46" cy="30" r="1.6"></circle><circle cx="132" cy="58" r="1.3"></circle><circle cx="232" cy="22" r="1.5"></circle><circle cx="322" cy="48" r="1.2"></circle><circle cx="418" cy="20" r="1.6"></circle><circle cx="508" cy="54" r="1.3"></circle><circle cx="596" cy="28" r="1.6"></circle><circle cx="276" cy="78" r="1.2"></circle><circle cx="566" cy="84" r="1.2"></circle></g>
+            <g fill="#D9B56D"><circle cx="184" cy="36" r="1.8"></circle><circle cx="462" cy="42" r="1.8"></circle></g>
+          </svg>
+        </div>
+        <div class="wall-out">
+          <div class="cv-logo"></div>
+          <div class="cv-title">Feliz Navidad</div>
+          <div class="cv-year">2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+.dock{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;box-sizing:border-box;min-height:180px;padding:4px clamp(16px,4vw,40px) 22px;text-align:center}
+.cta{padding:13px 28px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;font-size:17px;letter-spacing:.02em}
+.cta:hover{background:#E6C683}
+.hint,.thanks{margin:0;color:var(--mist);max-width:62ch;text-wrap:balance}
+.msg{display:none;flex-direction:column;align-items:center;gap:8px}
+.is-open .msg{display:flex}.is-open .hint{display:none}
+.msg .full{display:flex;flex-direction:column;gap:8px;max-width:62ch;text-align:left}
+.msg .full p{margin:0}
+.m-hi{font:500 26px/1.1 var(--display)}
+.m-lead{padding-top:4px;font:700 12.5px/1.2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.msg blockquote{margin:0;display:flex;flex-direction:column;gap:8px;font-family:var(--display)}
+.msg blockquote p{font-size:19px;line-height:1.3}
+.msg blockquote p+p{font-style:italic;font-size:16px;color:var(--mist)}
+.sign{margin:0;font:italic 400 20px/1.3 var(--display)}
+.sign span{font-style:normal}
+@media (min-width:641px){.msg .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:640px){.stage{flex:0 0 50%}.dock{flex:1;min-height:0;overflow-y:auto;padding-top:22px;background:linear-gradient(rgba(7,13,24,0),var(--night) 22px)}.thanks{font-size:16px}}
+</style>
+<footer class="dock">
+  <button class="cta" id="toggle" type="button">Abrir la tarjeta</button>
+  <p class="hint">Toca la tarjeta para abrirla. Arrástrala para girarla.</p>
+  <div class="msg" id="msg">
+    <div class="full">
+      <p class="m-hi">¡Feliz Navidad!</p>
+      <p>Queridos clientes y amigos: gracias por la confianza que depositaron en nosotros durante este 2026. Fue un gusto acompañarlos en cada proyecto.</p>
+      <p class="m-lead">De parte de B&amp;C, les recordamos que</p>
+      <blockquote>
+        <p>“El logro más impresionante del socialismo es convencer a la gente de que el tipo que paga su salario los está explotando y el tipo que toma la mitad los está ayudando.”</p>
+        <p lang="en">“The most impressive accomplishment of socialism is convincing people that the guy paying their salary is exploiting them and the guy taking half of it is helping them.”</p>
+      </blockquote>
+    </div>
+    <p class="thanks">Les deseamos unas muy felices fiestas junto a sus familias y un 2027 lleno de buenos proyectos. Un abrazo,</p>
+    <p class="sign">El equipo de <span>B&amp;C</span> Servicios Financieros</p>
+  </div>
+</footer>
+
+<script src="tarjeta.js"></script>
+</body>
+</html>
