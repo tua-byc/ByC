@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "route": "/navidad-2026-0190c252/*",
+      "headers": { "x-robots-tag": "noindex, nofollow, noarchive" }
+    },
+    {
       "route": "/img/*",
       "headers": { "cache-control": "public, max-age=31536000, immutable" }
     },
