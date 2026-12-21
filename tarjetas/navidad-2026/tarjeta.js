@@ -6,6 +6,7 @@
 // paralelas a la pared y con bisagra en el piso. Al terminar de abrirse sale de debajo una hoja con el mensaje.
 // Unidades: 1 = 100 px del diseño original de 640 × 520 px.
 import * as THREE from 'three';
+import { crearMusica } from './musica.js';
 
 const W = 6.4, D = 5.2, T = 0.035;           // ancho, fondo y grosor de la tarjeta
 const CLOSED = 87 * Math.PI / 180;            // ángulo de la portada cerrada (casi plana)
@@ -310,10 +311,31 @@ async function main() {
   function toggle() {
     open = !open;
     btn.textContent = open ? 'Cerrar la tarjeta' : 'Abrir la tarjeta';
+    if (open && sonido) { empezo = true; musica.play(); }
     if (!open) document.body.classList.remove('is-open');
     kick();
   }
   btn.addEventListener('click', toggle);
+
+  // ---------- música: caja musical con "Noche de paz"; parte al abrir la tarjeta y se puede apagar ----------
+  const musica = crearMusica(), snd = $('snd');
+  let sonido = true, empezo = false;
+  function pintarSonido() {
+    snd.setAttribute('aria-pressed', String(sonido));
+    snd.setAttribute('aria-label', sonido ? 'Apagar la música' : 'Encender la música');
+    snd.classList.toggle('off', !sonido);
+  }
+  snd.addEventListener('click', () => {
+    sonido = !sonido;
+    if (sonido) { empezo = true; musica.play(); } else musica.pause();
+    pintarSonido();
+  });
+  stage.addEventListener('touchend', () => musica.desbloquear(), { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) musica.pause();
+    else if (sonido && empezo) musica.play();
+  });
+  snd.hidden = false; pintarSonido();
 
   // ---------- animación ----------
   let raf = 0;
