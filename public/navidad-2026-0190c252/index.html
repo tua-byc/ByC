@@ -42,6 +42,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .dock{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;box-sizing:border-box;padding:10px clamp(16px,4vw,40px) 22px;text-align:center}
 .cta{padding:13px 28px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;font-size:17px;letter-spacing:.02em}
 .cta:hover{background:#E6C683}
+.acciones{display:flex;align-items:center;gap:12px}
+/* botón de la música: nota con o sin tachar */
+.snd{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(10,22,40,.75);border:1px solid var(--steel);color:var(--gold);touch-action:manipulation}
+.snd:hover{border-color:var(--gold)}
+.snd svg{width:22px;height:22px}
+.snd .tachado{display:none}
+.snd.off{color:var(--mist)}
+.snd.off .tachado{display:inline}
+.snd[hidden]{display:none}
 .hint{margin:0;color:var(--mist);max-width:62ch;text-wrap:balance;font-size:15px}
 .is-open .hint{display:none}
 /* el mensaje se lee en la hoja de la escena; esta copia es solo para lectores de pantalla (y se muestra si no hay WebGL) */
@@ -81,8 +90,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </main>
 
 <footer class="dock">
-  <button class="cta" id="toggle" type="button">Abrir la tarjeta</button>
-  <p class="hint">Toca la tarjeta para abrirla y arrástrala para girarla. Para acercarte, pellízcala o usa + y −.</p>
+  <div class="acciones">
+    <button class="cta" id="toggle" type="button">Abrir la tarjeta</button>
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Apagar la música" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="tachado" d="M3 3l18 18"/></svg>
+    </button>
+  </div>
+  <p class="hint">Toca la tarjeta para abrirla y arrástrala para girarla. Para acercarte, pellízcala o usa + y −. Al abrirla suena música; la nota la apaga.</p>
   <div class="msg" id="msg">
     <p class="m-hi">¡Feliz Navidad!</p>
     <p>Queridos clientes y amigos: gracias por la confianza que depositaron en nosotros durante este 2026. Fue un gusto acompañarlos en cada proyecto.</p>
